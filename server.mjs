@@ -18,6 +18,7 @@ const mime = {
   '.jpeg': 'image/jpeg',
   '.png': 'image/png',
   '.webp': 'image/webp',
+  '.mp4': 'audio/mp4',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
 };
