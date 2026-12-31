@@ -4,7 +4,7 @@
   font-display: swap;
 }
 
-.galaxy-frame.is-constellation > canvas:first-child {
+.galaxy-frame.is-constellation > canvas:first-child:not(.galaxy-scene-canvas) {
   opacity: 0;
 }
 

@@ -37,7 +37,8 @@ await mkdir(path.join(output, "besa"), { recursive: true });
 await mkdir(path.join(output, "fonts"), { recursive: true });
 const assets = [
   "ambient.js", "audio.js", "balloon.webp", "constellation.css", "constellation.js",
-  "journey-art.js", "journey-data.js", "journey.css", "journey.js", "galaxy-scene.js", "back-to-friends.mp3",
+  "journey-art.js", "journey-data.js", "journey.css", "journey.js", "galaxy-scene.js",
+  "galaxy-runtime.js", "galaxy-original.js", "galaxy-original-adapter.js", "back-to-friends.mp3",
   "galaxy.jpg", "photo.jpg", "pages.css", "pages.js"
 ];
 const digest = createHash("sha256").update(base);
@@ -55,6 +56,7 @@ for (const name of assets) {
   } else await cp(source, target);
 }
 await cp("fonts/marck-script-e4bf00cfb4.woff2", path.join(output, "fonts", "marck-script-e4bf00cfb4.woff2"));
+await cp("_next/static/immutable/chunks/36uktu8t5__5m.js", path.join(output, "besa", "three-original.js"));
 const paragraphs = letter.message.split(/\n\s*\n/).map(p => "<p>" + escape(p).replaceAll("\n", "<br>") + "</p>").join("\n");
 const html = `<!doctype html>
 <html lang="el"><head><meta charset="utf-8">
@@ -81,6 +83,10 @@ ${paragraphs}<p class="letter-signature">${escape(letter.signature)}</p>
 <script src="${base}/besa/ambient.js"></script>
 <script src="${base}/besa/journey-art.js"></script>
 <script src="${base}/besa/galaxy-scene.js"></script>
+<script src="${base}/besa/galaxy-runtime.js"></script>
+<script src="${base}/besa/three-original.js"></script>
+<script src="${base}/besa/galaxy-original.js"></script>
+<script src="${base}/besa/galaxy-original-adapter.js"></script>
 <script src="${base}/besa/pages.js"></script>
 <script src="${base}/besa/journey.js"></script>
 </body></html>`;

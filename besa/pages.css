@@ -59,6 +59,10 @@ main {
   margin: 0;
 }
 .galaxy-frame.is-constellation .galaxy-scene-canvas { opacity: .48; }
+.galaxy-frame.original-galaxy.is-constellation .galaxy-scene-canvas { opacity: .8; }
+.original-galaxy .constellation-message {
+  background: linear-gradient(transparent 8%, #10152d66 38%, #10152d99 64%, transparent 92%);
+}
 .galaxy-frame .besa-constellation { z-index: 2; }
 .galaxy-reset {
   margin: 12px auto;

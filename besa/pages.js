@@ -14,7 +14,7 @@
     letter.hidden = true;
     galaxy.hidden = false;
     window.scrollTo(0, 0);
-    if (!scene) scene = window.BesaGalaxyScene?.create(frame) || null;
+    if (!scene) scene = window.BesaOriginalGalaxy?.create(frame) || window.BesaGalaxyScene?.create(frame) || null;
     reveal.focus({ preventScroll: true });
   });
   reveal.addEventListener("click", () => {
@@ -37,9 +37,14 @@
   }
   frame.addEventListener("pointerdown", event => { startX = event.clientX; });
   frame.addEventListener("pointerup", event => {
-    if (startX !== null && Math.abs(event.clientX - startX) > 40) reset();
+    if (!scene?.handlesGestures && startX !== null && Math.abs(event.clientX - startX) > 40) reset();
     startX = null;
   });
   frame.addEventListener("pointercancel", () => { startX = null; });
+  frame.addEventListener("galaxy-scattered", () => {
+    revealing = false;
+    window.LunaConstellation?.clear(frame);
+    back.hidden = true;
+  });
   back.addEventListener("click", reset);
 })();
