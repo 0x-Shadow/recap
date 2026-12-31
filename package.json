@@ -4,6 +4,7 @@
   "private": true,
   "description": "Local copy of https://lunamur.com/l/demo-galaxy",
   "scripts": {
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "build:pages": "node scripts/build-pages.mjs"
   }
 }

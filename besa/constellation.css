@@ -1,0 +1,52 @@
+@font-face {
+  font-family: "Besa Script";
+  src: url("/fonts/marck-script-e4bf00cfb4.woff2") format("woff2");
+  font-display: swap;
+}
+
+.galaxy-frame.is-constellation > canvas:first-child {
+  opacity: 0;
+}
+
+.galaxy-frame.is-constellation > [aria-live] {
+  display: none;
+}
+
+.galaxy-frame .besa-constellation {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@media (max-width: 600px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+  }
+  body { overflow-x: clip; }
+  main { padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  main .rounded-2xl.px-6.py-7 {
+    padding: 22px clamp(16px, 5vw, 24px);
+    font-size: clamp(16px, 4.4vw, 19px);
+    line-height: 1.65;
+  }
+  .galaxy-frame {
+    width: 100%;
+    max-width: 100%;
+    height: min(84svh, 740px);
+    min-height: 390px;
+  }
+  .galaxy-frame .galaxy-button {
+    min-height: 52px;
+    min-width: 120px;
+    touch-action: manipulation;
+  }
+  #luna-music {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+  }
+}

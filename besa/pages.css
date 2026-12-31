@@ -1,0 +1,39 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: #ece5f5; font-family: Georgia, serif;
+  background: radial-gradient(ellipse at 50% 35%, #353458, #10152d 65%, #0c1025);
+}
+main {
+  position: relative; z-index: 1; width: min(100% - 28px, 600px);
+  margin: auto; padding: max(24px, env(safe-area-inset-top)) 0 70px;
+}
+.letter-paper {
+  position: relative; overflow: hidden; padding: 28px clamp(20px, 6vw, 42px);
+  color: #36314d; background: #f5eef9; border-radius: 20px;
+  box-shadow: 0 12px 36px #0004; font-size: clamp(17px, 4.5vw, 21px); line-height: 1.58;
+}
+.letter-paper p { margin: 0 0 1.1em; white-space: normal; }
+.letter-snow { position: absolute; top: 4px; right: 12px; color: #bda9de; font-size: 34px; }
+.letter-signature { font-style: italic; }
+.letter-next, .galaxy-button {
+  display: block; margin: 16px auto 0; border: 0; border-radius: 999px;
+  padding: 12px 22px; background: #f4cd82; color: #332740; font: 600 16px system-ui, sans-serif;
+  cursor: pointer; min-height: 48px;
+}
+.galaxy-section { text-align: center; }
+.galaxy-frame {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  width: 100%; height: min(78svh, 650px); min-height: 340px; border-radius: 20px;
+  background: #151932 url("/besa/galaxy.jpg") center / cover no-repeat;
+  touch-action: pan-y;
+}
+.galaxy-frame.is-constellation { background: radial-gradient(ellipse at center, #303455, #0d122a 75%); cursor: grab; }
+.galaxy-frame.is-constellation .galaxy-button { display: none; }
+#luna-music {
+  position: fixed; z-index: 1000; bottom: max(16px, env(safe-area-inset-bottom)); right: 16px;
+  width: 42px; height: 42px; border: 0; border-radius: 50%; background: #fff; color: #74384e;
+  cursor: pointer; font-size: 20px;
+}
+#luna-music.playing { color: #dd6686; }

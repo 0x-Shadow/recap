@@ -19,9 +19,38 @@ const mime = {
   '.png': 'image/png',
   '.webp': 'image/webp',
   '.mp4': 'audio/mp4',
+  '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4',
+  '.aac': 'audio/aac',
+  '.wav': 'audio/wav',
+  '.ogg': 'audio/ogg',
   '.svg': 'image/svg+xml',
   '.ico': 'image/x-icon',
 };
+
+function sendAudio(req, res, file) {
+  const size = fs.statSync(file).size;
+  const type = mime[path.extname(file).toLowerCase()];
+  let start = 0, end = size - 1, status = 200;
+  const range = req.headers.range;
+  if (range) {
+    const match = /^bytes=(\d+)-(\d*)$/.exec(range);
+    if (!match || Number(match[1]) >= size) {
+      res.writeHead(416, { 'Content-Range': `bytes */${size}` }); res.end(); return;
+    }
+    start = Number(match[1]);
+    end = match[2] ? Math.min(Number(match[2]), size - 1) : size - 1;
+    if (end < start) {
+      res.writeHead(416, { 'Content-Range': `bytes */${size}` }); res.end(); return;
+    }
+    status = 206;
+  }
+  const headers = { 'Content-Type': type, 'Accept-Ranges': 'bytes', 'Content-Length': Math.max(0, end - start + 1) };
+  if (status === 206) headers['Content-Range'] = `bytes ${start}-${end}/${size}`;
+  res.writeHead(status, headers);
+  if (req.method === 'HEAD' || !size) { res.end(); return; }
+  fs.createReadStream(file, { start, end }).pipe(res);
+}
 
 function sendFile(res, file, status = 200) {
   fs.readFile(file, (err, data) => {
@@ -63,6 +92,9 @@ const server = http.createServer((req, res) => {
   }
   if (!fs.existsSync(file) || !fs.statSync(file).isFile()) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('Not found'); return;
+  }
+  if (['.mp3', '.m4a', '.aac', '.wav', '.ogg', '.mp4'].includes(path.extname(file).toLowerCase())) {
+    sendAudio(req, res, file); return;
   }
   sendFile(res, file);
 });

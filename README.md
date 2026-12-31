@@ -39,12 +39,29 @@ $env:PORT=5000; npm start
 
 ## Page flow
 
-1. The intro shows «Μπέσα, ένα γράμμα για εσένα». Click anywhere to skip it.
-2. Click the envelope or «άνοιξέ το».
-3. Scroll through the letter. It writes itself in view.
-4. At the bottom, click «πάτα εδώ, υπάρχει μια έκπληξη 🤍».
-5. Wait for the galaxy to form, then click «Πάτα!» to turn your flower artwork into stars.
+1. Open the boarding pass from the balloon cover and stamp it.
+2. Tap «Απογείωση» to enter the route. Select a month or use «Επόμενη στάση» and «Πίσω».
+3. The route ends with 31 December, featured memories, an envelope, and the next year. Choose «Στο γράμμα» at any time to open the full letter.
+4. Scroll through the letter and tap «πάτα εδώ, υπάρχει μια έκπληξη 🤍».
+5. Tap «Πάτα!» after the galaxy forms to reveal the star lettering.
 6. Swipe or drag sideways on the picture to turn it back into the galaxy.
+
+## Memories and music
+
+Edit `besa/journey-data.js` to change the month cards. Each card can optionally include a `photo` path such as `"/besa/march.jpg"` to replace its illustration with your own photo. May and November have general draft wording that can be personalized.
+
+The journey uses `besa/back-to-friends.mp3`. Playback starts at 0:20 after the first boarding-pass tap and stops at the end. Change `musicUrl`, `musicStart`, and `musicVolume` in `besa/journey-data.js` to customize it. iPhone volume is controlled by the device.
+
+## GitHub Pages
+
+1. In the repository on GitHub, open **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push to `main`, then check the **Actions** tab for the Pages deployment.
+4. Open `https://0x-shadow.github.io/recap/` when deployment finishes.
+
+The workflow builds a static version in `dist/`. To build locally, run `npm run build:pages`. To test the repository path, run `node scripts/build-pages.mjs /recap`.
+
+The published page and its personal letter and audio are publicly accessible. Confirm you have permission to publish the recording and any photos before enabling Pages.
 
 ## Change the picture
 
