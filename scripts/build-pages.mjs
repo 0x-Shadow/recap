@@ -1,4 +1,5 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 
 const root = process.cwd();
@@ -39,6 +40,11 @@ const assets = [
   "journey-art.js", "journey-data.js", "journey.css", "journey.js", "back-to-friends.mp3",
   "galaxy.jpg", "photo.jpg", "pages.css", "pages.js"
 ];
+const digest = createHash("sha256").update(base);
+for (const name of assets.filter(name => /\.(js|css)$/.test(name))) {
+  digest.update(await readFile(path.join("besa", name)));
+}
+const version = digest.digest("hex").slice(0, 12);
 for (const name of assets) {
   const source = path.join("besa", name), target = path.join(output, "besa", name);
   if (/\.(js|css)$/.test(name)) {
@@ -76,6 +82,8 @@ ${paragraphs}<p class="letter-signature">${escape(letter.signature)}</p>
 <script src="${base}/besa/pages.js"></script>
 <script src="${base}/besa/journey.js"></script>
 </body></html>`;
-await writeFile(path.join(output, "index.html"), html);
+const versionedHtml = html.replace(/(src|href)="([^"]+\.(?:js|css))"/g,
+  (_, attribute, url) => `${attribute}="${url}?v=${version}"`);
+await writeFile(path.join(output, "index.html"), versionedHtml);
 await writeFile(path.join(output, ".nojekyll"), "");
 console.log("Built GitHub Pages site in dist" + (base ? " for " + base : ""));
