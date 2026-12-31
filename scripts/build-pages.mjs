@@ -64,7 +64,7 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="${base}/besa/constellation.css">
 <link rel="stylesheet" href="${base}/besa/journey.css"></head>
 <body>
-<canvas id="luna-snow" aria-hidden="true"></canvas>
+<canvas id="luna-snow" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0"></canvas>
 <button id="luna-music" type="button" aria-label="Παίξε μουσική">♪</button>
 <main><button type="button" class="env-arrive" hidden>Άνοιξε το γράμμα</button>
 <article class="letter-paper" hidden><div class="letter-snow" aria-hidden="true">❄</div>
