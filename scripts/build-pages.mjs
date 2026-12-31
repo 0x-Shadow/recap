@@ -37,7 +37,7 @@ await mkdir(path.join(output, "besa"), { recursive: true });
 await mkdir(path.join(output, "fonts"), { recursive: true });
 const assets = [
   "ambient.js", "audio.js", "balloon.webp", "constellation.css", "constellation.js",
-  "journey-art.js", "journey-data.js", "journey.css", "journey.js", "back-to-friends.mp3",
+  "journey-art.js", "journey-data.js", "journey.css", "journey.js", "galaxy-scene.js", "back-to-friends.mp3",
   "galaxy.jpg", "photo.jpg", "pages.css", "pages.js"
 ];
 const digest = createHash("sha256").update(base);
@@ -71,14 +71,16 @@ const html = `<!doctype html>
 ${paragraphs}<p class="letter-signature">${escape(letter.signature)}</p>
 <button class="letter-next" type="button">πάτα εδώ, υπάρχει μια έκπληξη 🤍</button></article>
 <section class="galaxy-section" hidden>
-<div class="galaxy-frame" role="img" aria-label="Ο γαλαξίας μας">
+<div class="galaxy-frame" role="img" aria-label="Ο γαλαξίας μας" data-galaxy-image="${base}/besa/galaxy.jpg">
 <button class="galaxy-button" type="button">Πάτα!</button></div>
+<button class="galaxy-reset" type="button" hidden>↶ Πίσω στον γαλαξία</button>
 <p>Σ' αγαπώ, Μπέσα μου</p></section></main>
 <script src="${base}/besa/journey-data.js"></script>
 <script src="${base}/besa/constellation.js"></script>
 <script src="${base}/besa/audio.js"></script>
 <script src="${base}/besa/ambient.js"></script>
 <script src="${base}/besa/journey-art.js"></script>
+<script src="${base}/besa/galaxy-scene.js"></script>
 <script src="${base}/besa/pages.js"></script>
 <script src="${base}/besa/journey.js"></script>
 </body></html>`;

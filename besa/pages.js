@@ -3,7 +3,9 @@
   const galaxy = document.querySelector(".galaxy-section");
   const frame = document.querySelector(".galaxy-frame");
   const reveal = frame.querySelector(".galaxy-button");
-  let startX = null;
+  const back = galaxy.querySelector(".galaxy-reset");
+  let scene = null, startX = null, revealing = false;
+
   document.querySelector(".env-arrive").addEventListener("click", () => {
     letter.hidden = false;
     window.scrollTo(0, 0);
@@ -12,12 +14,26 @@
     letter.hidden = true;
     galaxy.hidden = false;
     window.scrollTo(0, 0);
+    if (!scene) scene = window.BesaGalaxyScene?.create(frame) || null;
     reveal.focus({ preventScroll: true });
   });
-  reveal.addEventListener("click", () => window.LunaConstellation?.show(frame));
+  reveal.addEventListener("click", () => {
+    if (revealing) return;
+    revealing = true;
+    const showMessage = () => {
+      window.LunaConstellation?.show(frame);
+      back.hidden = false;
+      revealing = false;
+    };
+    if (scene) scene.scatter(showMessage);
+    else showMessage();
+  });
   function reset() {
+    if (revealing) return;
     window.LunaConstellation?.clear(frame);
     reveal.hidden = false;
+    back.hidden = true;
+    scene?.assemble();
   }
   frame.addEventListener("pointerdown", event => { startX = event.clientX; });
   frame.addEventListener("pointerup", event => {
@@ -25,7 +41,5 @@
     startX = null;
   });
   frame.addEventListener("pointercancel", () => { startX = null; });
-  frame.addEventListener("click", event => {
-    if (event.target !== reveal && frame.classList.contains("is-constellation")) reset();
-  });
+  back.addEventListener("click", reset);
 })();

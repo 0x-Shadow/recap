@@ -39,6 +39,37 @@ main {
 }
 .galaxy-frame.is-constellation { background: radial-gradient(ellipse at center, #303455, #0d122a 75%); cursor: grab; }
 .galaxy-frame.is-constellation .galaxy-button { display: none; }
+.galaxy-frame.galaxy-scene-active {
+  background: radial-gradient(ellipse at center, #303455, #0d122a 75%);
+}
+.galaxy-scene-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.galaxy-frame .galaxy-button {
+  position: absolute;
+  z-index: 3;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+}
+.galaxy-frame.is-constellation .galaxy-scene-canvas { opacity: .48; }
+.galaxy-frame .besa-constellation { z-index: 2; }
+.galaxy-reset {
+  margin: 12px auto;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 20px;
+  background: transparent;
+  color: #dce5ff;
+  font: 14px system-ui, sans-serif;
+  cursor: pointer;
+}
 #luna-music {
   position: fixed; z-index: 1000; bottom: max(16px, env(safe-area-inset-bottom)); right: 16px;
   width: 42px; height: 42px; border: 0; border-radius: 50%; background: #fff; color: #74384e;
