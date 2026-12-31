@@ -12,7 +12,58 @@
     frame.setAttribute("aria-label", state.label);
   }
 
+  function showMarkup(frame) {
+    const label = frame.getAttribute("aria-label") || "";
+    const message = document.createElement("div");
+    message.className = "constellation-message";
+    message.innerHTML = `
+      <svg class="constellation-sky" viewBox="0 0 360 560" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#e3eaff">
+          ${Array.from({ length: 60 }, (_, i) => {
+            const x = (i * 73 + 19) % 350 + 5;
+            const y = (i * 137 + 31) % 540 + 10;
+            return `<circle cx="${x}" cy="${y}" r="${i % 4 === 0 ? 1.5 : .7}" opacity="${i % 3 === 0 ? .8 : .4}"/>`;
+          }).join("")}
+        </g>
+        <g fill="#fff0db">
+          <path d="M29 82l2 7 6 2-6 2-2 7-2-7-6-2 6-2Z"/>
+          <path d="M315 175l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+          <path d="M45 382l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+        </g>
+      </svg>
+      <div class="constellation-names">Besa <span>♥</span> Nick</div>
+      <div class="constellation-promise">I will always love you<br>and I will always be here for you</div>
+      <div class="constellation-date">
+        <svg viewBox="0 0 72 42" aria-hidden="true">
+          <path d="M9 10l7-6v30m19-29h14l7 6-11 9 11 5-6 10H35" fill="none" stroke="#c6d6ff" stroke-width="1" stroke-dasharray="2 3"/>
+          ${[[9,10],[16,4],[16,20],[16,34],[35,5],[49,5],[56,11],[45,20],[56,25],[50,35],[35,35]].map(([x,y]) =>
+            `<path d="M${x} ${y-3}l1 2 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="#f3f5ff"/>`).join("")}
+        </svg><span>FEB</span>
+      </div>
+      <div class="constellation-signature">Με αγάπη, ο Νίκος σου</div>`;
+    frame.appendChild(message);
+    frame.classList.add("is-constellation");
+    frame.setAttribute("aria-label", title + ". " + lines.join(" ") + ". 13 February. Με αγάπη, ο Νίκος σου.");
+    active.set(frame, { label, dispose() { message.remove(); } });
+  }
+
   function show(frame) {
+    if (!frame || active.has(frame)) return;
+    // Keep the promise in the DOM on phones, where canvas memory and drawing
+    // can fail without a visible error.
+    if (matchMedia("(max-width: 700px), (pointer: coarse)").matches) {
+      showMarkup(frame); return;
+    }
+    try { showCanvas(frame); }
+    catch {
+      clear(frame);
+      frame.querySelector(".besa-constellation")?.remove();
+      frame.classList.remove("is-constellation");
+    }
+    if (!active.has(frame)) showMarkup(frame);
+  }
+
+  function showCanvas(frame) {
     if (!frame || active.has(frame)) return;
     const canvas = document.createElement("canvas");
     canvas.className = "besa-constellation";
