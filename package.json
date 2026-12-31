@@ -1,0 +1,9 @@
+{
+  "name": "lunamur-demo-galaxy-copy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local copy of https://lunamur.com/l/demo-galaxy",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}
